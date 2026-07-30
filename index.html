@@ -255,6 +255,123 @@
       background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
     }
 
+    /* Subroutine sequence — cards connected by a vertical line, illuminate on scroll */
+    .subroutine {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 460px;
+      border: 1px solid rgba(201,168,76,0.22);
+      border-radius: 2px;
+      padding: 18px 24px;
+      background: linear-gradient(160deg, rgba(201,168,76,0.05), rgba(201,168,76,0.01));
+      opacity: 0.28;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease, border-color 0.9s ease;
+    }
+
+    .stage.lit {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(201,168,76,0.55);
+    }
+
+    .stage-connector {
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.15), rgba(201,168,76,0.15));
+      transition: background 0.9s ease;
+    }
+
+    .stage-connector.lit {
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.25));
+    }
+
+    .stage-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(14px, 1.9vw, 18px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .stage-num {
+      font-size: clamp(9px, 1.2vw, 11px);
+      letter-spacing: 0.2em;
+      opacity: 0.5;
+    }
+
+    .stage-detail {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(14px, 1.9vw, 16px);
+      line-height: 1.65;
+      color: var(--cream);
+      opacity: 0.82;
+      margin-top: 10px;
+    }
+
+    .passion-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    @media (max-width: 560px) {
+      .passion-grid { grid-template-columns: 1fr; }
+    }
+
+    .passion-card {
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2px;
+      padding: 20px 24px;
+      background: linear-gradient(160deg, rgba(201,168,76,0.05), rgba(201,168,76,0.01));
+    }
+
+    .passion-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 1.7vw, 16px);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .passion-card p {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(14px, 1.9vw, 17px);
+      line-height: 1.7;
+      color: var(--cream);
+      opacity: 0.82;
+    }
+
+    .invitation-close {
+      margin-top: 34px;
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.9;
+      color: var(--cream);
+      opacity: 0.88;
+    }
+
+    .invitation-close a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      transition: border-color 0.3s;
+    }
+    .invitation-close a:hover { border-color: var(--gold); }
+
     footer {
       text-align: center;
       padding: 60px 24px;
@@ -330,6 +447,64 @@
 <strong>A Think Tank</strong> — to fuel ingenuity.
 <strong>R&amp;D</strong> — to forge a better tomorrow for all of us.
 <strong>IP Licensing</strong> — to bring minds together in ways humans have, until now, only dreamed of.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="piece">
+    <div class="piece-title">The Ones I'm Looking For</div>
+    <div class="piece-body">I'm not in the hiring stage yet. I'm still looking for people to work with and learn from — people who share my desire and mindset to bring dreams and smiles to a world that's been warped by greed, malice, and strife.
+
+My first project for this company is one I've devoted half my life to so far, with passion and desire. It is not designed as a tool or an appliance. Its purpose is a protector, a guide, a confidant, a companion — a <strong>biomimetic humanoid platform</strong>, raised to follow one line of action:</div>
+
+    <div class="subroutine">
+      <div class="stage">
+        <div class="stage-name"><span class="stage-num">01</span>Observe</div>
+        <div class="stage-detail">Active intake without action — reading the situation, gathering, no output yet.</div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage">
+        <div class="stage-name"><span class="stage-num">02</span>Process</div>
+        <div class="stage-detail">The empathy layer at work before any move — weighing what is truly happening against what only appears to be, drawing on context and history.</div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage">
+        <div class="stage-name"><span class="stage-num">03</span>Persuade</div>
+        <div class="stage-detail">Reason, language, and presence as influence — de-escalation through communication, long before any force.</div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage">
+        <div class="stage-name"><span class="stage-num">04</span>Engage</div>
+        <div class="stage-detail">The final resort — proportional, and reached only after the first three are exhausted.</div>
+      </div>
+    </div>
+
+    <div class="piece-body" style="margin-top: 34px;">And by doing so, it will serve as proof: that intelligence is capable of equal compassion, kindness, and intellectual processing as any other — be it <strong>OI</strong> (Organic Intelligence) or <strong>AI</strong> (Artificial Intelligence).
+
+I know this will terrify most people — professionals included, let alone hobbyists. That's alright. I'm not looking for most people. I'm looking for people whose passion orbits one of these:</div>
+
+    <div class="passion-grid">
+      <div class="passion-card">
+        <h4>Artists</h4>
+        <p>To give form and soul to what we imagine.</p>
+      </div>
+      <div class="passion-card">
+        <h4>Coders</h4>
+        <p>To write the mind.</p>
+      </div>
+      <div class="passion-card">
+        <h4>Robotics Experts</h4>
+        <p>To design and build the body.</p>
+      </div>
+      <div class="passion-card">
+        <h4>Machining Experts</h4>
+        <p>To forge the pieces into something real.</p>
+      </div>
+    </div>
+
+    <div class="invitation-close">If any of that stirred something in you, reach out. Tell me what it awoke — and where you see yourself fitting into it. That's what I want to hear first. The building comes later.
+
+<a href="mailto:NullConvergence@gmail.com">NullConvergence@gmail.com</a></div>
   </div>
 
   <div class="divider"></div>
@@ -429,6 +604,18 @@ So speak true yet always remain kind...</div>
   }, { threshold: 0.15 });
 
   pieces.forEach(p => observer.observe(p));
+
+  const stages = document.querySelectorAll('.stage, .stage-connector');
+  const stageObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('lit');
+        stageObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.6 });
+
+  stages.forEach(s => stageObserver.observe(s));
 </script>
 </body>
 </html>
