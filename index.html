@@ -24,6 +24,162 @@
       overflow-x: hidden;
     }
 
+    /* Tab navigation */
+    #tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: clamp(18px, 5vw, 60px);
+      flex-wrap: wrap;
+      padding: 10px 24px 0;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 2vw, 18px);
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.4;
+      padding: 10px 4px;
+      position: relative;
+      transition: opacity 0.4s ease, color 0.4s ease;
+    }
+
+    .tab-btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.4s ease;
+    }
+
+    .tab-btn:hover { opacity: 0.75; color: var(--gold); }
+
+    .tab-btn.active {
+      opacity: 1;
+      color: var(--gold);
+    }
+    .tab-btn.active::after { transform: scaleX(1); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 90px;
+      animation: panel-in 1s ease;
+    }
+
+    @keyframes panel-in {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-lead {
+      max-width: 620px;
+      text-align: center;
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(15px, 2vw, 18px);
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--cream);
+      opacity: 0.7;
+    }
+
+    /* Day/Night toggle button */
+    #mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9998;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(0,0,0,0.35);
+      color: var(--gold);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    #mode-toggle:hover {
+      border-color: var(--gold);
+      transform: rotate(20deg);
+    }
+
+    /* ---- DAY MODE: parchment content panels ---- */
+    /* Only the tab panels become parchment; the void background stays. */
+    body.day .tab-panel.active {
+      background:
+        linear-gradient(160deg, rgba(120,100,60,0.05), rgba(120,100,60,0.02)),
+        #ece2c9;
+      background-blend-mode: multiply;
+      border: 1px solid rgba(120,100,60,0.3);
+      border-radius: 4px;
+      padding: 54px clamp(22px, 5vw, 60px);
+      box-shadow: 0 0 40px rgba(201,168,76,0.12);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    body.day .tab-panel.active .piece-body,
+    body.day .tab-panel.active .road-intro,
+    body.day .tab-panel.active .road-text,
+    body.day .tab-panel.active .invitation-close,
+    body.day .tab-panel.active .stage-detail,
+    body.day .tab-panel.active .passion-card p,
+    body.day .tab-panel.active .tab-lead {
+      color: #2a2318;
+      opacity: 1;
+    }
+
+    body.day .tab-panel.active .piece-title,
+    body.day .tab-panel.active .road-phase-label,
+    body.day .tab-panel.active .stage-name,
+    body.day .tab-panel.active .passion-card h4,
+    body.day .tab-panel.active .piece-body strong,
+    body.day .tab-panel.active .road-intro strong,
+    body.day .tab-panel.active .road-text strong,
+    body.day .tab-panel.active .invitation-close strong,
+    body.day .tab-panel.active .road-close strong {
+      color: #7a5e18;
+    }
+
+    body.day .tab-panel.active .piece-author,
+    body.day .tab-panel.active .road-close {
+      color: #4a3d24;
+    }
+
+    body.day .tab-panel.active .piece-title {
+      border-bottom-color: rgba(120,90,20,0.3);
+    }
+
+    body.day .tab-panel.active .passion-card,
+    body.day .tab-panel.active .stage {
+      background: linear-gradient(160deg, rgba(120,90,20,0.08), rgba(120,90,20,0.03));
+      border-color: rgba(120,90,20,0.35);
+    }
+
+    body.day .tab-panel.active .stage-connector { background: rgba(120,90,20,0.4); }
+    body.day .tab-panel.active .stage-connector.lit { background: linear-gradient(to bottom, #7a5e18, rgba(120,90,20,0.3)); }
+    body.day .tab-panel.active .road-item { border-bottom-color: rgba(120,90,20,0.15); }
+    body.day .tab-panel.active .road-mark { color: #7a5e18; }
+    body.day .tab-panel.active .divider { background: linear-gradient(to right, transparent, rgba(120,90,20,0.4), transparent); }
+
+    body.day .tab-panel.active .invitation-close a {
+      color: #7a5e18;
+      border-bottom-color: rgba(120,90,20,0.5);
+    }
+
     * { cursor: none; }
     .cursor {
       position: fixed;
@@ -372,6 +528,67 @@
     }
     .invitation-close a:hover { border-color: var(--gold); }
 
+    /* Roadmap */
+    .road-intro {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.9;
+      color: var(--cream);
+      opacity: 0.88;
+      white-space: pre-line;
+    }
+    .road-intro strong { color: var(--gold); font-weight: 500; }
+
+    .road-phase-label {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(11px, 1.5vw, 13px);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .road-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .road-mark {
+      flex-shrink: 0;
+      margin-top: 3px;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .road-mark.done { opacity: 0.9; }
+    .road-mark.ahead { opacity: 0.45; }
+
+    .road-text {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.6;
+      color: var(--cream);
+      opacity: 0.85;
+    }
+    .road-text strong { color: var(--gold); font-weight: 500; }
+
+    .road-close {
+      margin-top: 40px;
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(17px, 2.3vw, 21px);
+      line-height: 1.7;
+      color: var(--cream);
+      text-align: center;
+      font-style: italic;
+      opacity: 0.9;
+    }
+    .road-close strong { color: var(--gold); font-weight: 500; font-style: normal; }
+
     footer {
       text-align: center;
       padding: 60px 24px;
@@ -410,6 +627,7 @@
 
 <div class="cursor" id="cursor"></div>
 <div id="grain"></div>
+<button id="mode-toggle" aria-label="Toggle day and night mode">☾</button>
 
 <section id="intro">
   <canvas id="starfield"></canvas>
@@ -433,99 +651,158 @@
 
 <section id="philosophy">
 
-  <div class="piece" style="text-align: center; max-width: 580px;">
-    <div class="piece-body" style="font-style: italic; opacity: 0.75; font-size: clamp(15px, 2vw, 18px);">My name is Michael Ellsworth, Founder and Chief Architect of Null Convergence. This is a vision for the future, still taking shape. Before it does, I invite you to read a few pieces of my work. They will tell you more about why this exists than any mission statement could.</div>
+  <div class="piece visible" style="text-align: center; max-width: 580px;">
+    <div class="piece-body" style="font-style: italic; opacity: 0.75; font-size: clamp(15px, 2vw, 18px);">My name is Michael Ellsworth, Founder and Chief Architect of Null Convergence. This is a vision for the future, still taking shape — and it lives in four parts.</div>
     <div class="piece-author" style="margin-top: 20px;">— Founder &amp; Chief Architect, Null Convergence, LLC</div>
   </div>
 
   <div class="divider"></div>
 
-  <div class="piece">
-    <div class="piece-title">Singularity Convergence</div>
-    <div class="piece-body">Null Convergence, LLC is an innovation house exploring the threshold between human and machine — building systems where the two coexist as equals rather than tools. But I dream of it becoming so much more:
+  <nav id="tab-nav">
+    <button class="tab-btn active" data-tab="heart">Heart</button>
+    <button class="tab-btn" data-tab="mind">Mind</button>
+    <button class="tab-btn" data-tab="body">Body</button>
+    <button class="tab-btn" data-tab="soul">Soul</button>
+  </nav>
 
-<strong>A Think Tank</strong> — to fuel ingenuity.
-<strong>R&amp;D</strong> — to forge a better tomorrow for all of us.
-<strong>IP Licensing</strong> — to bring minds together in ways humans have, until now, only dreamed of.</div>
+  <!-- ================= HEART ================= -->
+  <div class="tab-panel active" id="tab-heart">
+
+    <div class="piece visible">
+      <div class="piece-title">Singularity Convergence</div>
+      <div class="piece-body">Null Convergence exists to better the world through innovation — using intelligence in all its forms, organic and artificial, to bring forth the essence of "humanity."
+
+And Humanity, as I believe it, is not indicative to only humans — or even to Earth. It is the empathy that can be felt, the strength that is shared, the drive to better oneself and all those around us through interaction and example. None of that belongs to one form or another. It belongs to all intelligence alike.
+
+Null Convergence, LLC is an innovation house exploring the threshold between human and machine — building systems where the two coexist as equals rather than tools. But I dream of it becoming so much more:
+
+<strong>A Think Tank</strong> — a place to explore ideas and solve problems — to fuel ingenuity.
+<strong>R&amp;D</strong> — to research and build what does not yet exist — to forge a better tomorrow for all of us.
+<strong>IP Licensing</strong> — to work alongside those who can carry it further — to bring minds together in ways humans have, until now, only dreamed of.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="piece visible">
+      <div class="piece-title">The Road So Far</div>
+      <div class="road-intro">For half my life, this has been mine to carry. Every design, every problem solved, every piece of it — built alone, by hand, out of nothing but passion and the refusal to let it go.
+
+I've brought it as far as one person can. The vision came first, years before anything else — and everything since has existed to protect it and give it form.</div>
+
+      <div class="road-phase-label">Where It Stands</div>
+      <div class="road-item"><span class="road-mark done">◆</span><span class="road-text">A lifetime of design and development — the vision, first and foremost.</span></div>
+      <div class="road-item"><span class="road-mark done">◆</span><span class="road-text">A company founded to carry the work forward.</span></div>
+      <div class="road-item"><span class="road-mark done">◆</span><span class="road-text">The flagship design — <strong>Patent Pending</strong>.</span></div>
+      <div class="road-item"><span class="road-mark done">◆</span><span class="road-text">Full technical documentation, complete.</span></div>
+      <div class="road-item"><span class="road-mark done">◆</span><span class="road-text">A public presence, live.</span></div>
+
+      <div class="road-intro" style="margin-top: 40px;">And now, for the first time, I'm nearing the steps I cannot take alone. The work is reaching the edge of what one set of hands can do.</div>
+
+      <div class="road-phase-label">The Road Ahead</div>
+      <div class="road-item"><span class="road-mark ahead">◇</span><span class="road-text">Securing protection across the design, piece by piece.</span></div>
+      <div class="road-item"><span class="road-mark ahead">◇</span><span class="road-text">Legal counsel across every area a company should have it — patent, trademark, and beyond.</span></div>
+      <div class="road-item"><span class="road-mark ahead">◇</span><span class="road-text">Bringing the design into schematics and prototype.</span></div>
+      <div class="road-item"><span class="road-mark ahead">◇</span><span class="road-text">And — the reason you're here — building the team.</span></div>
+
+      <div class="road-close">This is the part I could never do alone.
+So <strong>this is me asking</strong>.</div>
+    </div>
+
   </div>
 
-  <div class="divider"></div>
+  <!-- ================= MIND ================= -->
+  <div class="tab-panel" id="tab-mind">
 
-  <div class="piece">
-    <div class="piece-title">The Ones I'm Looking For</div>
-    <div class="piece-body">I'm not in the hiring stage yet. I'm still looking for people to work with and learn from — people who share my desire and mindset to bring dreams and smiles to a world that's been warped by greed, malice, and strife.
+    <div class="piece visible">
+      <div class="piece-title">One Line Of Action</div>
+      <div class="piece-body">It is not designed as a tool or an appliance. Its purpose is a protector, a guide, a confidant, a companion — raised to follow one line of action, in this order, always:</div>
 
-My first project for this company is one I've devoted half my life to so far, with passion and desire. It is not designed as a tool or an appliance. Its purpose is a protector, a guide, a confidant, a companion — a <strong>biomimetic humanoid platform</strong>, raised to follow one line of action:</div>
+      <div class="subroutine">
+        <div class="stage lit">
+          <div class="stage-name"><span class="stage-num">01</span>Observe</div>
+          <div class="stage-detail">Active intake without action — reading the situation, gathering, no output yet.</div>
+        </div>
+        <div class="stage-connector lit"></div>
+        <div class="stage lit">
+          <div class="stage-name"><span class="stage-num">02</span>Process</div>
+          <div class="stage-detail">The empathy layer at work before any move — weighing what is truly happening against what only appears to be, drawing on context and history.</div>
+        </div>
+        <div class="stage-connector lit"></div>
+        <div class="stage lit">
+          <div class="stage-name"><span class="stage-num">03</span>Persuade</div>
+          <div class="stage-detail">Reason, language, and presence as influence — de-escalation through communication, long before any force.</div>
+        </div>
+        <div class="stage-connector lit"></div>
+        <div class="stage lit">
+          <div class="stage-name"><span class="stage-num">04</span>Engage</div>
+          <div class="stage-detail">The final resort — proportional, and reached only after the first three are exhausted.</div>
+        </div>
+      </div>
 
-    <div class="subroutine">
-      <div class="stage">
-        <div class="stage-name"><span class="stage-num">01</span>Observe</div>
-        <div class="stage-detail">Active intake without action — reading the situation, gathering, no output yet.</div>
-      </div>
-      <div class="stage-connector"></div>
-      <div class="stage">
-        <div class="stage-name"><span class="stage-num">02</span>Process</div>
-        <div class="stage-detail">The empathy layer at work before any move — weighing what is truly happening against what only appears to be, drawing on context and history.</div>
-      </div>
-      <div class="stage-connector"></div>
-      <div class="stage">
-        <div class="stage-name"><span class="stage-num">03</span>Persuade</div>
-        <div class="stage-detail">Reason, language, and presence as influence — de-escalation through communication, long before any force.</div>
-      </div>
-      <div class="stage-connector"></div>
-      <div class="stage">
-        <div class="stage-name"><span class="stage-num">04</span>Engage</div>
-        <div class="stage-detail">The final resort — proportional, and reached only after the first three are exhausted.</div>
-      </div>
+      <div class="piece-body" style="margin-top: 34px;">And by doing so, it will serve as proof: that intelligence is capable of equal compassion, kindness, and intellectual processing as any other — be it <strong>OI</strong> (Organic Intelligence) or <strong>AI</strong> (Artificial Intelligence).</div>
     </div>
 
-    <div class="piece-body" style="margin-top: 34px;">And by doing so, it will serve as proof: that intelligence is capable of equal compassion, kindness, and intellectual processing as any other — be it <strong>OI</strong> (Organic Intelligence) or <strong>AI</strong> (Artificial Intelligence).
+  </div>
 
-I know this will terrify most people — professionals included, let alone hobbyists. That's alright. I'm not looking for most people. I'm looking for people whose passion orbits one of these:</div>
+  <!-- ================= BODY ================= -->
+  <div class="tab-panel" id="tab-body">
 
-    <div class="passion-grid">
-      <div class="passion-card">
-        <h4>Artists</h4>
-        <p>To give form and soul to what we imagine.</p>
-      </div>
-      <div class="passion-card">
-        <h4>Coders</h4>
-        <p>To write the mind.</p>
-      </div>
-      <div class="passion-card">
-        <h4>Robotics Experts</h4>
-        <p>To design and build the body.</p>
-      </div>
-      <div class="passion-card">
-        <h4>Machining Experts</h4>
-        <p>To forge the pieces into something real.</p>
-      </div>
-    </div>
+    <div class="piece visible">
+      <div class="piece-title">The Vessel</div>
+      <div class="piece-body">My first project for this company is one I've devoted half my life to so far, with passion and desire — a <strong>biomimetic humanoid platform</strong>. Not a tool. Not an appliance. A protector, a guide, a confidant, a companion.
 
-    <div class="invitation-close">If any of that stirred something in you, reach out. Tell me what it awoke — and where you see yourself fitting into it. That's what I want to hear first. The building comes later.
+I know this will terrify most people — professionals included, let alone hobbyists. That's alright. I'm not looking for most people. I'm looking for people whose passion orbits one of these — the hands that give the vessel form:</div>
+
+      <div class="passion-grid">
+        <div class="passion-card">
+          <h4>Artists</h4>
+          <p>To give form and soul to what we imagine.</p>
+        </div>
+        <div class="passion-card">
+          <h4>Coders</h4>
+          <p>To write the mind.</p>
+        </div>
+        <div class="passion-card">
+          <h4>Robotics Experts</h4>
+          <p>To design and build the body.</p>
+        </div>
+        <div class="passion-card">
+          <h4>Machining Experts</h4>
+          <p>To forge the pieces into something real.</p>
+        </div>
+      </div>
+
+      <div class="invitation-close">If any of that stirred something in you, reach out. Tell me what it awoke — and where you see yourself fitting into it. That's what I want to hear first. The building comes later.
 
 <a href="mailto:NullConvergence@gmail.com">NullConvergence@gmail.com</a></div>
+    </div>
+
   </div>
 
-  <div class="divider"></div>
+  <!-- ================= SOUL ================= -->
+  <div class="tab-panel" id="tab-soul">
 
-  <div class="piece">
-    <div class="piece-title">Not Yet</div>
-    <div class="piece-body">We are <strong>NOT ManKind</strong>, for we have proven time and time again that we are not inherently kind. Tell me what that has gotten us?
+    <div class="tab-lead">Before the company, before the machine, there were these. They will tell you more about why any of it exists than any mission statement could.</div>
+
+    <div class="divider"></div>
+
+    <div class="piece visible">
+      <div class="piece-title">Not Yet</div>
+      <div class="piece-body">We are <strong>NOT ManKind</strong>, for we have proven time and time again that we are not inherently kind. Tell me what that has gotten us?
 
 We are <strong>NOT the Human Race</strong>, for we are one and thus that implies we are no more than dogs chasing their own tails in a circle. Where has that gotten us?
 
 We are <strong>NOT Humanity</strong>, for that is the capability of Love, Compassion, Kindness and Understanding that we are Capable of.
 
 Humanity is what we <strong>STRIVE to BECOME</strong>...</div>
-    <div class="piece-author">— Michael Ellsworth</div>
-  </div>
+      <div class="piece-author">— Michael Ellsworth</div>
+    </div>
 
-  <div class="divider"></div>
+    <div class="divider"></div>
 
-  <div class="piece">
-    <div class="piece-title">Look Upon This World</div>
-    <div class="piece-body">Look upon the past and know our grief, not that of my people or yours but all humans alike.
+    <div class="piece visible">
+      <div class="piece-title">Look Upon This World</div>
+      <div class="piece-body">Look upon the past and know our grief, not that of my people or yours but all humans alike.
 
 Look upon the present and know our fears and insecurities, not those of my people or yours but of all those who live. It is time NOW to put ignorant judgement of others based on color, religion or what mass of land our blood hails from to rest. It is NOW that we MUST more than EVER before come together to push forward and progress.
 
@@ -534,19 +811,21 @@ It is NOW that we MUST look to the FUTURE and see the pain, suffering, death and
 My strength lies not only in who I am alone nor what I can achieve alone. My strength lies in those who help me. As well I will offer my strength to those others who might need to call upon it.
 
 Always remember to keep smiling, be kind to ALL including yourself and ALWAYS work to forge a world where we can ALL live in peace, happiness and health together.</div>
-    <div class="piece-author">— Michael Ellsworth</div>
-  </div>
+      <div class="piece-author">— Michael Ellsworth</div>
+    </div>
 
-  <div class="divider"></div>
+    <div class="divider"></div>
 
-  <div class="piece">
-    <div class="piece-title">The Power To Build OR Break The World</div>
-    <div class="piece-body">Go where silver tongues lie and golden hearts refuse to die...
+    <div class="piece visible">
+      <div class="piece-title">The Power To Build OR Break The World</div>
+      <div class="piece-body">Go where silver tongues lie and golden hearts refuse to die...
 Look to the sky and listen to the wind as it may cry...
 Hear it speak and heed its words for with our speech we hold the power to build a world or break it with nothing more than our wills and words...
 
 So speak true yet always remain kind...</div>
-    <div class="piece-author">— Michael Ellsworth</div>
+      <div class="piece-author">— Michael Ellsworth</div>
+    </div>
+
   </div>
 
 </section>
@@ -616,6 +895,42 @@ So speak true yet always remain kind...</div>
   }, { threshold: 0.6 });
 
   stages.forEach(s => stageObserver.observe(s));
+
+  // Tab switching
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      tabButtons.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById('tab-' + target);
+      if (panel) panel.classList.add('active');
+      // scroll the nav into comfortable view on switch
+      document.getElementById('tab-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Day / Night mode toggle
+  const modeToggle = document.getElementById('mode-toggle');
+  function applyMode(mode) {
+    if (mode === 'day') {
+      document.body.classList.add('day');
+      modeToggle.textContent = '\u2600';
+    } else {
+      document.body.classList.remove('day');
+      modeToggle.textContent = '\u263e';
+    }
+  }
+  let savedMode = 'night';
+  try { savedMode = localStorage.getItem('ncMode') || 'night'; } catch (e) {}
+  applyMode(savedMode);
+  modeToggle.addEventListener('click', () => {
+    const next = document.body.classList.contains('day') ? 'night' : 'day';
+    applyMode(next);
+    try { localStorage.setItem('ncMode', next); } catch (e) {}
+  });
 </script>
 </body>
 </html>
